@@ -1,47 +1,118 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17121d"><title>Scarlet Gambit AI 2.0</title>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Trợ lý Scarlet Gambit</title>
+<meta name="claude:search" content="Trợ lý cho game bài Scarlet Gambit trong Silver Palace. Chụp bài bằng camera hoặc chọn tay, rồi xem nên đánh lá nào hay bỏ lá nào. Poker roguelike kiểu Balatro.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-:root{color-scheme:dark;--bg:#100d15;--p:#1e1926;--p2:#292233;--line:#47394e;--gold:#e7c477;--muted:#bdb3c7;--green:#a6e6b7}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#352238,#100d15 58%);color:#f8f3fa;font:15px system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:760px;margin:auto;padding:16px 13px 36px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}h1{font-size:21px;color:var(--gold);margin:0;letter-spacing:.04em}.sub,.muted{color:var(--muted);font-size:12px}.tag{border:1px solid #80633e;border-radius:30px;padding:6px 10px;color:var(--gold);font-size:11px;white-space:nowrap}.panel{background:#1e1926ee;border:1px solid var(--line);border-radius:16px;padding:13px;margin:11px 0;box-shadow:0 10px 28px #0003}h2{font-size:14px;color:var(--gold);margin:0 0 11px}.camera{aspect-ratio:16/9;background:#08070b;border-radius:11px;overflow:hidden;display:grid;place-items:center;border:1px solid #51435a}video,img#shot{width:100%;height:100%;object-fit:contain;display:none}.cammsg{text-align:center;color:var(--muted);padding:15px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}button{border:1px solid #5b4b62;background:#30283a;color:#fff;border-radius:10px;padding:10px 12px;font-weight:650;font-size:13px}button.primary{background:linear-gradient(135deg,#a87842,#76502f);border-color:#d2a35e}button:disabled{opacity:.45}input[type=file]{max-width:100%;font-size:12px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{background:var(--p2);border:1px solid var(--line);border-radius:11px;padding:8px}.card label{font-size:11px;color:var(--muted);display:block;margin-bottom:5px}select{width:100%;background:#15111b;color:white;border:1px solid #554962;border-radius:8px;padding:8px 5px;margin-bottom:5px}.output{background:linear-gradient(135deg,#2c2438,#1d1926);border:1px solid #75603e;border-radius:12px;padding:13px}.hand{font-size:20px;font-weight:850;color:var(--green)}.score{font-size:29px;color:var(--gold);font-weight:850;margin:5px 0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.chip{background:#352b3c;border:1px solid #75634b;border-radius:8px;padding:7px 9px;font-weight:750}.details{font-size:12px;line-height:1.55;color:var(--muted)}.alert{font-size:12px;line-height:1.5;color:#e6d6b5;background:#3a3025;border-radius:9px;padding:9px;margin-top:9px}.footer{text-align:center;color:#857b8d;font-size:11px;margin:17px 0}@media(min-width:560px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+:root{--bg:#faf6f4;--fg:#261a1c;--card:#fff;--line:#dccfd0;--red:#a5213a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171012;--fg:#f1e8e9;--card:#241a1d;--line:#46353a;--red:#e05a70}}
+:root[data-theme=dark]{--bg:#171012;--fg:#f1e8e9;--card:#241a1d;--line:#46353a;--red:#e05a70}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:14px}h1{font-size:21px;margin:0 0 8px;color:var(--red)}
+button,.btn,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
+.btn,.go{display:block;text-align:center;background:var(--red);color:#fff;border:0;width:100%;box-sizing:border-box;margin:8px 0;font-weight:600}
+#grid{display:grid;grid-template-columns:repeat(13,1fr);gap:2px}#grid button{padding:6px 0;font-size:11px;border-radius:5px}
+#grid button.on{background:var(--red);color:#fff}
+.row{display:flex;gap:6px;flex-wrap:wrap}label{flex:1;font-size:12px;min-width:90px}input{width:100%;box-sizing:border-box}
+.res{background:var(--card);border:2px solid var(--red);border-radius:10px;padding:10px;margin:8px 0}
+.c{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:4px 7px;margin:2px;font-weight:700}
+summary{margin:8px 0;cursor:pointer}small{opacity:.75}
 </style></head><body><main>
-<div class="head"><div><h1>SCARLET GAMBIT AI</h1><div class="sub">Android · Game-specific analyzer</div></div><div class="tag">VERSION 2.0</div></div>
-<section class="panel"><h2>01 / CAMERA & ẢNH CHỤP</h2><div class="camera"><video id="video" autoplay playsinline muted></video><img id="shot" alt="Ảnh chụp bàn bài"><div class="cammsg" id="cammsg">Bật camera hoặc tải ảnh chụp màn hình game</div></div><div class="row"><button class="primary" id="start">Bật camera</button><button id="capture" disabled>Chụp ảnh</button><button id="stop" disabled>Tắt camera</button></div><div class="row"><input id="upload" type="file" accept="image/*"></div><p class="muted">Camera dùng để xem/chụp bàn chơi. Bản này chưa tự nhận diện chính xác biểu tượng lá bài từ ảnh; sau khi chụp, hãy xác nhận 8 lá ở phần dưới. Không gửi ảnh lên máy chủ.</p></section>
-<section class="panel"><h2>02 / 8 LÁ BÀI TRÊN TAY</h2><div class="row" style="margin:0 0 9px"><button id="sample">Nạp 8 lá từ ảnh bạn gửi</button><button id="clear">Xóa tất cả</button></div><div id="cards" class="cards"></div><div class="row"><button class="primary" id="analyze">Phân tích nước đi</button></div></section>
-<section class="panel"><h2>03 / KẾT QUẢ ĐỀ XUẤT</h2><div class="output" id="output"><div class="hand">Chưa có phân tích</div><div class="details">Nhập bài hoặc nạp bộ bài mẫu rồi nhấn Phân tích.</div></div></section>
-<section class="panel"><h2>LUẬT TÍNH ĐIỂM ĐANG DÙNG</h2><div class="details">Điểm = Chips × Integrity. Giá trị lá: 2–10 theo số, J/Q/K = 10, A = 11. Các tổ hợp dùng mức cơ bản Level 1. Những lá không thuộc phần tạo tổ hợp không cộng Chips, ví dụ lá phụ trong One Pair/Two Pair.</div><div class="alert">Đề xuất chưa tính Lager đã nâng cấp, Informants, Insignia/Wax Seals và hiệu ứng riêng. Nếu bạn đang có nâng cấp, điểm thực tế có thể khác.</div></section>
-<div class="footer">Scarlet Gambit AI 2.0 · Công cụ hỗ trợ không chính thức</div></main>
-<script>
-const ranks=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
-const suits=[['Moon','🌙'],['Snowflake','✦'],['Feather','♧'],['Rose','🌹']];
-const suitEmoji=Object.fromEntries(suits);
-const el=document.getElementById('cards');
-for(let i=0;i<8;i++){let d=document.createElement('div');d.className='card';d.innerHTML=`<label>LÁ ${i+1}</label><select id="r${i}"><option value="">Hạng</option>${ranks.map(x=>`<option>${x}</option>`).join('')}</select><select id="s${i}"><option value="">Chất</option>${suits.map(([s,e])=>`<option value="${s}">${e} ${s}</option>`).join('')}</select>`;el.appendChild(d)}
-function setHand(a){a.forEach((c,i)=>{document.getElementById('r'+i).value=c[0];document.getElementById('s'+i).value=c[1]})}
-document.getElementById('sample').onclick=()=>setHand([['A','Moon'],['A','Snowflake'],['K','Feather'],['J','Snowflake'],['10','Feather'],['9','Moon'],['9','Rose'],['7','Feather']]);
-document.getElementById('clear').onclick=()=>{for(let i=0;i<8;i++){document.getElementById('r'+i).value='';document.getElementById('s'+i).value=''}document.getElementById('output').innerHTML='<div class="hand">Chưa có phân tích</div><div class="details">Nhập bài rồi nhấn Phân tích.</div>'};
-const val=r=>r==='A'?14:r==='K'?13:r==='Q'?12:r==='J'?11:Number(r);
-const cardChips=r=>['J','Q','K'].includes(r)?10:r==='A'?11:Number(r);
-const base={'High Card':[10,1],'One Pair':[30,2],'Two Pair':[40,2],'Three of a Kind':[40,3],'Straight':[40,4],'Flush':[50,6],'Full House':[60,6],'Four of a Kind':[80,8],'Straight Flush':[100,10]};
-function combinations(a,k){let o=[];function f(i,c){if(c.length===k){o.push(c);return}for(let j=i;j<=a.length-(k-c.length);j++)f(j+1,[...c,a[j]])}f(0,[]);return o}
-function evalHand(cs){let vs=cs.map(x=>val(x.r)).sort((a,b)=>a-b),freq={};vs.forEach(v=>freq[v]=(freq[v]||0)+1);let groups=Object.entries(freq).sort((a,b)=>b[1]-a[1]);let flush=cs.every(c=>c.s===cs[0].s),u=[...new Set(vs)],straight=u.length===5&&(u[4]-u[0]===4||u.join(',')==='2,3,4,5,14');let name='High Card',scored=[];
-if(straight&&flush){name='Straight Flush';scored=cs}
-else if(groups[0][1]===4){name='Four of a Kind';scored=cs.filter(c=>val(c.r)===Number(groups[0][0]))}
-else if(groups[0][1]===3&&groups[1][1]===2){name='Full House';scored=cs}
-else if(flush){name='Flush';scored=cs}
-else if(straight){name='Straight';scored=cs}
-else if(groups[0][1]===3){name='Three of a Kind';scored=cs.filter(c=>val(c.r)===Number(groups[0][0]))}
-else if(groups[0][1]===2&&groups[1][1]===2){name='Two Pair';let pairRanks=groups.filter(x=>x[1]===2).map(x=>Number(x[0]));scored=cs.filter(c=>pairRanks.includes(val(c.r)))}
-else if(groups[0][1]===2){name='One Pair';scored=cs.filter(c=>val(c.r)===Number(groups[0][0]))}
-else{scored=[cs.reduce((a,b)=>val(a.r)>val(b.r)?a:b)]}
-let [b,i]=base[name],chips=b+scored.reduce((s,c)=>s+cardChips(c.r),0);return{name,scored,chips,integrity:i,score:chips*i}}
-function analyze(){let h=[];for(let i=0;i<8;i++){let r=document.getElementById('r'+i).value,s=document.getElementById('s'+i).value;if(!r||!s){alert('Hãy nhập đủ 8 lá.');return}h.push({r,s,index:i})}
-let best=null;for(let c of combinations(h,5)){let e=evalHand(c);if(!best||e.score>best.score)best={...e,played:c}}
-let playedIdx=new Set(best.played.map(c=>c.index));let retained=h.filter(c=>!playedIdx.has(c.index));let format=c=>`${c.r} ${suitEmoji[c.s]}`;
-document.getElementById('output').innerHTML=`<div class="details">TỔ HỢP ĐỀ XUẤT · LEVEL 1</div><div class="hand">${best.name}</div><div class="score">${best.score.toLocaleString('vi-VN')} điểm</div><div class="details">${best.chips} Chips × ${best.integrity} Integrity</div><div class="details">Lá được tính Chips: ${best.scored.map(format).join(' · ')}</div><div class="chips">${best.played.map(c=>`<span class="chip">${format(c)}</span>`).join('')}</div><div class="details"><b>Đánh:</b> ${best.played.map(format).join(', ')}<br><b>Giữ lại:</b> ${retained.map(format).join(', ')}</div><div class="alert">Nếu muốn đổi bài thay vì đánh, cân nhắc giữ các lá có khả năng tạo bộ mạnh hơn. Kết quả này chọn điểm cao nhất trong 56 tổ hợp 5 lá hiện tại; chưa mô phỏng xác suất rút bài mới.</div>`}
-document.getElementById('analyze').onclick=analyze;
-let stream=null,v=document.getElementById('video'),msg=document.getElementById('cammsg'),shot=document.getElementById('shot');
-document.getElementById('start').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=stream;v.style.display='block';shot.style.display='none';msg.style.display='none';document.getElementById('capture').disabled=false;document.getElementById('stop').disabled=false;document.getElementById('start').disabled=true}catch(e){alert('Không mở được camera. Hãy cấp quyền và mở trang qua HTTPS.')}}
-document.getElementById('capture').onclick=()=>{let c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);shot.src=c.toDataURL('image/jpeg');shot.style.display='block';v.style.display='none';msg.style.display='none'};
-document.getElementById('stop').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;v.style.display='none';document.getElementById('start').disabled=false;document.getElementById('stop').disabled=true;document.getElementById('capture').disabled=true;if(!shot.src)msg.style.display='block'};
-document.getElementById('upload').onchange=e=>{let f=e.target.files[0];if(!f)return;shot.src=URL.createObjectURL(f);shot.style.display='block';v.style.display='none';msg.style.display='none'};
+<h1>Trợ lý Scarlet Gambit</h1>
+<button class="go" id="live">🎥 Bật camera quét trực tiếp</button>
+<video id="v" playsinline muted hidden style="width:100%;border-radius:10px"></video>
+<label class="btn">Hoặc chọn ảnh<input id="cam" type="file" accept="image/*" hidden></label>
+<div id="msg" role="status"><small>Hướng camera vào 8 lá trên tay, hoặc chạm chọn bên dưới.</small></div>
+<p><b id="count"></b> <button id="clear">Xoá bài</button></p>
+<div id="grid"></div>
+<div class="row" style="margin-top:10px">
+<label>Điểm cần đạt<input id="target" type="number" value="120"></label>
+<label>Điểm đã có<input id="have" type="number" value="0"></label>
+<label>Lượt đánh còn<input id="plays" type="number" value="4"></label>
+<label>Lượt bỏ còn<input id="disc" type="number" value="4"></label>
+</div>
+<details><summary>Cấp tay bài & buff Informant</summary>
+<div class="row" id="lv"></div>
+<div class="row"><label>+Chips<input id="ac" type="number" value="0"></label><label>+Integrity<input id="am" type="number" value="0"></label><label>×Integrity<input id="xm" type="number" value="1" step="0.1"></label></div>
+</details>
+<button class="go" id="go">Phân tích</button>
+<div id="out" aria-live="polite"></div>
+<small>Tính theo luật cơ bản. Chưa tính Insignia, Wax Seal và hiệu ứng Informant có điều kiện. Giả định mỗi lần bỏ tối đa 5 lá và chưa trừ các lá đã đánh/bỏ trước đó trong vòng.</small>
+</main><script>
+const $=id=>document.getElementById(id);
+const R=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],S=['🌹','🪶','❄️','🌙'],SC='RFSM';
+// [tên, chips, integrity, +chips/cấp, +integrity/cấp]
+const H=[['High Card',10,1,10,2],['One Pair',30,2,15,2],['Two Pair',40,2,20,2],['Three of a Kind',40,3,20,2],['Straight',40,4,30,3],['Flush',50,6,15,3],['Full House',60,6,25,3],['Four of a Kind',80,8,40,4],['Straight Flush',100,10,40,5]];
+let hand=new Set,cfg;
+const name=c=>R[c%13]+S[c/13|0],val=r=>r==12?11:Math.min(r+2,10);
+for(let s=0;s<4;s++)for(let r=0;r<13;r++){const c=s*13+r,b=document.createElement('button');b.id='c'+c;b.textContent=R[r]+S[s];b.onclick=()=>{hand.has(c)?hand.delete(c):hand.add(c);draw()};$('grid').appendChild(b)}
+H.forEach((h,i)=>$('lv').insertAdjacentHTML('beforeend',`<label>${h[0]}<input id="l${i}" type="number" min="1" value="1"></label>`));
+function draw(){for(let c=0;c<52;c++)$('c'+c).className=hand.has(c)?'on':'';$('count').textContent=hand.size+' lá trên tay';$('out').textContent=''}
+$('clear').onclick=()=>{hand.clear();draw()};draw();
+function score(p){
+const n=p.length,cnt=Array(13).fill(0);let flush=n==5,mask=0;
+for(const c of p){cnt[c%13]++;mask|=1<<c%13;if((c/13|0)!=(p[0]/13|0))flush=false}
+let st=false;if(n==5){for(let i=0;i<9;i++)if(mask==31<<i)st=true;if(mask==4111)st=true}
+let a=0,b=0;for(const k of cnt){if(k>a){b=a;a=k}else if(k>b)b=k}
+const t=st&&flush?8:a==4?7:a==3&&b==2?6:flush?5:st?4:a==3?3:a==2&&b==2?2:a==2?1:0;
+let chips=0;
+if(t==0)chips=val(Math.max(...p.map(c=>c%13)));
+else for(const c of p)if(t==8||t==6||t==5||t==4||cnt[c%13]>1)chips+=val(c%13);
+const h=H[t],l=cfg.lv[t]-1;
+return{t,s:Math.floor((h[1]+h[3]*l+chips+cfg.ac)*(h[2]+h[4]*l+cfg.am)*cfg.xm)}}
+function subsets(n){const o=[];(function f(i,a){for(let j=i;j<n;j++){const b=[...a,j];o.push(b);if(b.length<5)f(j+1,b)}})(0,[]);return o}
+const SUB={};
+function best(cards){const subs=SUB[cards.length]||(SUB[cards.length]=subsets(cards.length));let m={s:-1};
+for(const x of subs){const p=x.map(i=>cards[i]),r=score(p);if(r.s>m.s||(r.s==m.s&&p.length<m.p.length))m={...r,p}}return m}
+const chips=a=>a.map(c=>`<span class="c">${name(c)}</span>`).join('');
+$('go').onclick=async()=>{
+const cards=[...hand];if(cards.length<5||cards.length>12){$('out').textContent='Hãy chọn từ 5 đến 12 lá.';return}
+const num=id=>+$(id).value||0;
+cfg={lv:H.map((_,i)=>num('l'+i)||1),ac:num('ac'),am:num('am'),xm:num('xm')||1};
+const need=Math.max(0,num('target')-num('have')),plays=num('plays'),disc=num('disc'),now=best(cards);
+$('go').disabled=true;$('out').textContent='Đang mô phỏng…';
+let top=null;
+if(disc>0&&now.s<need){
+const deck=[...Array(52).keys()].filter(c=>!hand.has(c));
+const trial=(d,N)=>{const keep=cards.filter(c=>!d.includes(c));let sum=0,win=0;
+for(let k=0;k<N;k++){const dk=deck.slice(),h=keep.slice();for(let i=0;i<d.length;i++){const j=i+Math.random()*(dk.length-i)|0;[dk[i],dk[j]]=[dk[j],dk[i]];h.push(dk[i])}const s=best(h).s;sum+=s;if(s>=need)win++}
+return{d,ev:sum/N,win:win/N}};
+const rank=(a,b)=>b.win-a.win||b.ev-a.ev;
+let list=[],i=0;
+for(const x of subsets(cards.length)){list.push(trial(x.map(j=>cards[j]),25));if(++i%20==0)await new Promise(r=>setTimeout(r))}
+list.sort(rank);
+top=list.slice(0,8).map(o=>trial(o.d,300)).sort(rank)[0]}
+$('go').disabled=false;
+const discard=top&&(top.win>0.5||top.ev>now.s*1.15||now.s*plays<need&&top.ev>now.s);
+let h='<div class="res">';
+if(now.s>=need)h+=`<b>✅ ĐÁNH NGAY, đủ thắng vòng</b><br>`;
+else if(discard)h+=`<b>♻️ NÊN BỎ:</b><br>${chips(top.d)}<br>Điểm tốt nhất trung bình sau khi rút: ${Math.round(top.ev)}<br>Cơ hội một tay đủ điểm còn thiếu: ${Math.round(top.win*100)}%</div><div class="res">Nếu đánh luôn thay vì bỏ:<br>`;
+else h+=`<b>▶️ NÊN ĐÁNH</b><br>`;
+h+=`${chips(now.p)}<br>${H[now.t][0]}: <b>${now.s}</b> điểm (còn thiếu ${need})</div>`;
+$('out').innerHTML=h};
+let sample=null;
+const ready=window.claude?claude.use('sample').then(x=>sample=x):Promise.resolve();
+async function read(f){
+const say=t=>$('msg').textContent=t;say('Đang đọc bài…');
+try{await ready;if(!sample||!(await sample.limits()).images){say('Không quét được ở chế độ xem này. Hãy chọn bài bằng tay.');return}
+const out=await sample.json('This is a photo of the Scarlet Gambit card game (Silver Palace). List only the playing cards held in the hand. Ranks: 2-10,J,Q,K,A. Suits: R=Rose, F=Feather, S=Snowflake, M=Moon. Reply with only a JSON array of strings like ["AR","10M"]. Skip any card you cannot read clearly; do not guess. If none, reply [].',{images:[f]});
+const got=(Array.isArray(out)?out:[]).map(x=>{const m=String(x).toUpperCase().match(/^(10|[2-9JQKA])([RFSM])$/);return m?SC.indexOf(m[2])*13+R.indexOf(m[1]):-1}).filter(c=>c>=0);
+if(!got.length){say('Không nhận ra lá nào. Chụp gần và rõ hơn nhé.');return}
+hand=new Set(got);draw();say(`Đọc được ${hand.size} lá. Sai thì chạm để sửa rồi bấm Phân tích.`);if(hand.size>=5&&!$('go').disabled)$('go').onclick()}
+catch(err){say('Quét lỗi ('+(err.code||err.message)+'). Thử lại hoặc chọn tay.');stop()}}
+$('cam').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f){stop();read(f)}};
+let stream,timer,prev,done,busy;
+function stop(){clearInterval(timer);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('v').hidden=true;$('live').textContent='🎥 Bật camera quét trực tiếp'}
+const diff=(a,b)=>a&&b?a.reduce((t,x,i)=>t+Math.abs(x-b[i]),0)/a.length:999;
+function tick(){const v=$('v');if(busy||document.hidden||!v.videoWidth)return;
+const t=document.createElement('canvas');t.width=32;t.height=18;const g=t.getContext('2d');g.drawImage(v,0,0,32,18);
+const px=g.getImageData(0,0,32,18).data.filter((_,i)=>i%4==1),still=diff(px,prev)<6;prev=px;
+if(!still||diff(px,done)<10)return;
+done=px;busy=true;const c=document.createElement('canvas'),k=Math.min(1,1280/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+c.toBlob(async blob=>{await read(blob);busy=false},'image/jpeg',.85)}
+$('live').onclick=async()=>{if(stream){stop();return}
+try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920}}});
+const v=$('v');v.srcObject=stream;v.hidden=false;await v.play();prev=done=null;$('live').textContent='⏹ Tắt camera';
+$('msg').textContent='Đang quét. Hãy giữ yên máy, hướng vào bài.';timer=setInterval(tick,1500)}
+catch(err){stop();$('msg').textContent='Không mở được camera ở đây. Hãy mở trang bằng trình duyệt (Chrome/Safari) và cho phép camera, hoặc chọn ảnh.'}};
 </script></body></html>
